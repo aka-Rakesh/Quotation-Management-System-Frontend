@@ -15,7 +15,14 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { RejectionReasonDialog } from '@/components/RejectionReasonDialog';
 import { canApproveReject } from '@/lib/permissions';
 import { Status } from '@/lib/types';
@@ -209,13 +216,49 @@ export const QuotationsList = () => {
               />
             </div>
 
-            <Button
-              variant="outline"
-              className="bg-[#968f7d] text-white hover:bg-[#968f7d]/90 border-[#968f7d]"
-            >
-              <Filter className="h-4 w-4 mr-2" />
-              Filters
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="bg-[#968f7d] text-white hover:bg-[#968f7d]/90 border-[#968f7d]"
+                >
+                  <Filter className="h-4 w-4 mr-2" />
+                  Filters
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={() => handleFilterChange('all')}
+                  className={statusFilter === 'all' ? 'bg-[#f4f2ed]' : ''}
+                >
+                  All
+                  {statusFilter === 'all' && <span className="ml-auto text-xs text-[#2e4928]">✓</span>}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleFilterChange('Pending')}
+                  className={statusFilter === 'Pending' ? 'bg-[#f4f2ed]' : ''}
+                >
+                  Pending
+                  {statusFilter === 'Pending' && <span className="ml-auto text-xs text-[#2e4928]">✓</span>}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleFilterChange('Approved')}
+                  className={statusFilter === 'Approved' ? 'bg-[#f4f2ed]' : ''}
+                >
+                  Approved
+                  {statusFilter === 'Approved' && <span className="ml-auto text-xs text-[#2e4928]">✓</span>}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleFilterChange('Rejected')}
+                  className={statusFilter === 'Rejected' ? 'bg-[#f4f2ed]' : ''}
+                >
+                  Rejected
+                  {statusFilter === 'Rejected' && <span className="ml-auto text-xs text-[#2e4928]">✓</span>}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
 
