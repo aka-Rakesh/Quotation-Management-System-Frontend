@@ -33,14 +33,14 @@ export const CommentSection = ({ quotation }: CommentSectionProps) => {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+    <Card className="bg-[#f4f2ed] border-[#f4f2ed]">
+      <CardHeader className="bg-white">
+        <CardTitle className="flex items-center gap-2 text-[#2e4928]">
           <MessageSquare className="h-5 w-5" />
           Comments & Activity
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-6 bg-white">
         {canComment(user?.role!) && (
           <div className="space-y-3">
             <Textarea
@@ -54,6 +54,7 @@ export const CommentSection = ({ quotation }: CommentSectionProps) => {
                 onClick={handleSubmit}
                 disabled={!newComment.trim() || isSubmitting}
                 size="sm"
+                className="bg-[#968f7d] text-white hover:bg-[#968f7d]/90"
               >
                 {isSubmitting ? 'Posting...' : 'Post Comment'}
               </Button>

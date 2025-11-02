@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Quotation, Status, Comment, Reply } from '@/lib/types';
+import { Quotation, Status, Comment, Reply, Role } from '@/lib/types';
 import { mockApi } from '@/lib/mockApi';
 import { toast } from 'sonner';
 
@@ -8,7 +8,7 @@ interface QuotationsState {
   loading: boolean;
   error: string | null;
   fetchQuotations: () => Promise<void>;
-  updateQuotationStatus: (id: string, status: Status) => Promise<void>;
+  updateQuotationStatus: (id: string, status: Status, reason?: string, userName?: string, userRole?: Role) => Promise<void>;
   updateQuotation: (id: string, updates: Partial<Quotation>) => Promise<void>;
   addComment: (quotationId: string, comment: Omit<Comment, 'id' | 'timestamp' | 'replies'>) => Promise<void>;
   addReply: (quotationId: string, commentId: number, reply: Omit<Reply, 'id' | 'timestamp'>) => Promise<void>;
@@ -29,7 +29,7 @@ export const useQuotationsStore = create<QuotationsState>((set, get) => ({
     }
   },
 
-  updateQuotationStatus: async (id: string, status: Status) => {
+  updateQuotationStatus: async (id: string, status: Status, reason?: string, userName?: string, userRole?: Role) => {
     const { quotations } = get();
     const oldQuotation = quotations.find(q => q.id === id);
     if (!oldQuotation) return;
@@ -43,7 +43,19 @@ export const useQuotationsStore = create<QuotationsState>((set, get) => ({
 
     try {
       await mockApi.updateQuotation(id, { status });
-      toast.success(`Quotation ${status.toLowerCase()}`);
+      
+      // If rejected with reason, add it as a comment automatically
+      if (status === 'Rejected' && reason?.trim() && userName && userRole) {
+        // Add rejection reason as a comment
+        await get().addComment(id, {
+          author: userName,
+          authorRole: userRole,
+          text: `Rejection reason: ${reason}`
+        });
+        toast.success('Quotation rejected with reason');
+      } else {
+        toast.success(`Quotation ${status.toLowerCase()}`);
+      }
     } catch (error) {
       // Rollback on error
       set({ quotations });
@@ -56,16 +68,28 @@ export const useQuotationsStore = create<QuotationsState>((set, get) => ({
     const oldQuotation = quotations.find(q => q.id === id);
     if (!oldQuotation) return;
 
+    // If quotation was approved and manager is making changes, change status to Pending
+    const statusUpdate = oldQuotation.status === 'Approved' ? { status: 'Pending' as Status } : {};
+    
     // Optimistic update
     set({
       quotations: quotations.map(q =>
-        q.id === id ? { ...q, ...updates, last_updated: new Date().toISOString().split('T')[0] } : q
+        q.id === id ? { 
+          ...q, 
+          ...updates, 
+          ...statusUpdate,
+          last_updated: new Date().toISOString().split('T')[0] 
+        } : q
       )
     });
 
     try {
-      await mockApi.updateQuotation(id, updates);
-      toast.success('Changes saved');
+      await mockApi.updateQuotation(id, { ...updates, ...statusUpdate });
+      if (statusUpdate.status) {
+        toast.success('Changes saved. Status changed to Pending for review.');
+      } else {
+        toast.success('Changes saved');
+      }
     } catch (error) {
       // Rollback on error
       set({ quotations });

@@ -9,38 +9,38 @@ All colors MUST be HSL.
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 217 33% 17%;
+    --foreground: 109 29% 22%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 217 33% 17%;
+    --card: 42 24% 94%;
+    --card-foreground: 109 29% 22%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 217 33% 17%;
+    --popover-foreground: 109 29% 22%;
 
-    --primary: 221 83% 53%;
+    --primary: 109 29% 22%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 214 32% 91%;
-    --secondary-foreground: 217 33% 17%;
+    --secondary: 42 24% 94%;
+    --secondary-foreground: 109 29% 22%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 104 9% 45%;
+    --muted-foreground: 109 29% 22%;
 
-    --accent: 210 40% 96%;
-    --accent-foreground: 217 33% 17%;
+    --accent: 42 24% 94%;
+    --accent-foreground: 109 29% 22%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 54 27% 46%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 142 71% 45%;
+    --success: 109 29% 22%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
+    --warning: 104 9% 45%;
     --warning-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
+    --border: 42 24% 94%;
+    --input: 42 24% 94%;
+    --ring: 109 29% 22%;
 
     --radius: 0.5rem;
   }

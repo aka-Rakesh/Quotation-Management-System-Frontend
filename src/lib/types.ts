@@ -25,6 +25,16 @@ export interface Comment {
   replies?: Reply[];
 }
 
+export interface LineItem {
+  sr: number;
+  item: string;
+  sku: string;
+  qty: number;
+  unit: string;
+  rate: number;
+  amount: number;
+}
+
 export interface Quotation {
   id: string;
   client: string;
@@ -32,6 +42,11 @@ export interface Quotation {
   status: Status;
   last_updated: string;
   description?: string;
+  lineItems?: LineItem[];
+  subtotal?: number;
+  gst?: number;
+  freight?: number;
+  grandTotal?: number;
   comments: Comment[];
 }
 

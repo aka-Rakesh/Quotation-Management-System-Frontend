@@ -25,7 +25,7 @@ export const RoleSwitcher = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
+        <Button variant="outline" size="sm" className="gap-2 border-[#968f7d] text-[#968f7d] hover:bg-[#968f7d]/10">
           <span className="text-sm">{roleLabels[user.role]}</span>
           <ChevronDown className="h-4 w-4" />
         </Button>

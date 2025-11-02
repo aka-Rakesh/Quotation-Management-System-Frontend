@@ -7,13 +7,17 @@ interface StatusBadgeProps {
 }
 
 export const StatusBadge = ({ status, className }: StatusBadgeProps) => {
+  const statusStyles = {
+    Approved: 'bg-[#2e4928] text-white',
+    Pending: 'bg-[#6e7f68] text-white',
+    Rejected: 'bg-[#969056] text-white',
+  };
+
   return (
     <span
       className={cn(
-        'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
-        status === 'Approved' && 'bg-success/10 text-success',
-        status === 'Pending' && 'bg-warning/10 text-warning',
-        status === 'Rejected' && 'bg-destructive/10 text-destructive',
+        'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium',
+        statusStyles[status],
         className
       )}
     >

@@ -32,13 +32,13 @@ export const SignUp = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-muted/30 p-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center bg-white p-4">
+      <Card className="w-full max-w-md bg-[#f4f2ed] border-[#f4f2ed]">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
-            <FileText className="h-12 w-12 text-primary" />
+            <FileText className="h-12 w-12 text-[#2e4928]" />
           </div>
-          <CardTitle className="text-2xl">Create an account</CardTitle>
+          <CardTitle className="text-2xl text-[#2e4928]">Create an account</CardTitle>
           <CardDescription>
             Get started with Quotation Manager
           </CardDescription>
@@ -79,7 +79,7 @@ export const SignUp = () => {
               />
             </div>
 
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full bg-[#2e4928] text-white hover:bg-[#2e4928]/90" disabled={loading}>
               {loading ? 'Creating account...' : 'Sign up'}
             </Button>
           </form>

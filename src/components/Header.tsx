@@ -15,11 +15,11 @@ export const Header = () => {
   };
 
   return (
-    <header className="border-b bg-card">
+    <header className="border-b bg-[#f4f2ed] border-[#f4f2ed]">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <FileText className="h-6 w-6 text-primary" />
-          <h1 className="text-xl font-semibold">Quotation Manager</h1>
+          <FileText className="h-6 w-6 text-[#2e4928]" />
+          <h1 className="text-xl font-semibold text-[#2e4928]">Quotation Manager</h1>
         </div>
         
         {user && (

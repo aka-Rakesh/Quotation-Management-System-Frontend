@@ -46,7 +46,7 @@ export const CommentItem = ({ comment, quotationId }: CommentItemProps) => {
       <div className="flex gap-3">
         <UserAvatar name={comment.author} className="h-8 w-8" />
         <div className="flex-1 min-w-0">
-          <div className="bg-muted rounded-lg p-3">
+          <div className="bg-white border border-[#968f7d]/20 rounded-lg p-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="font-medium text-sm">{comment.author}</span>
               <span className="text-xs text-muted-foreground">
@@ -110,6 +110,7 @@ export const CommentItem = ({ comment, quotationId }: CommentItemProps) => {
                   size="sm"
                   onClick={handleSubmitReply}
                   disabled={!replyText.trim() || isSubmitting}
+                  className="bg-[#968f7d] text-white hover:bg-[#968f7d]/90"
                 >
                   {isSubmitting ? 'Posting...' : 'Reply'}
                 </Button>
@@ -123,7 +124,7 @@ export const CommentItem = ({ comment, quotationId }: CommentItemProps) => {
                 <div key={reply.id} className="flex gap-3">
                   <UserAvatar name={reply.author} className="h-7 w-7" />
                   <div className="flex-1 min-w-0">
-                    <div className="bg-accent rounded-lg p-2.5">
+                    <div className="bg-white border border-[#968f7d]/20 rounded-lg p-2.5">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="font-medium text-xs">{reply.author}</span>
                         <span className="text-xs text-muted-foreground">
